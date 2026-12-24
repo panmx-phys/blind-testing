@@ -1,5 +1,17 @@
 # Recording credits
 
+## Vocal mixes
+
+| Clip | Artist and recording | Release | FMA ID | Audio license |
+| --- | --- | --- | --- | --- |
+| 1 | Mate · [Morning Light](https://blocsonic.com/releases/track/bscomp0040-disc-1-3-mate-morning-light/) | netBloc Vol. 40, track 3 (2012) | 74945 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| 2 | STEEP · [Let Me Go](https://blocsonic.com/releases/track/bscomp0005-disc-1-2-steep-let-me-go/) | netBloc Vol. 5, track 2 (2007) | 13556 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| 3 | Wellington Sea Shanty Society · [Great Open Sea](https://blocsonic.com/releases/track/bscomp0044-disc-1-12-wellington-sea-shanty-society-great-open-sea/) | netBloc Vol. 44, track 12 (2013) | 89477 | [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/) |
+
+Credit the artists above, blocSonic’s netBloc compilations and the Free Music Archive. The local source files are from [FMA Medium](https://github.com/mdeff/fma), Michaël Defferrard, Kirell Benzi, Pierre Vandergheynst and Xavier Bresson, ISMIR 2017. Each recording and its audio adaptations here are shared under the individual license in the table. No endorsement is implied.
+
+The test uses 16 seconds from each 320 kbps MP3, starting at 6, 1 and 1 seconds respectively within the FMA excerpts. The full mixes are decoded to 48 kHz stereo, level adjusted and faded. The test adds MP3 or AAC compression and processes the decoded input with Performance 01 and Width 160. The reference precedes that additional compression. The listening files use lossless FLAC. [Source hashes and rendering details](audio/vocals/manifest.json) identify each version.
+
 ## Studio mixes
 
 These three recordings come from the Netflix collection in [ODAQ v1](https://doi.org/10.5281/zenodo.10405774), published on 30 December 2023 by Fraunhofer IIS and Netflix. The date refers to the dataset release. The original recording dates are unspecified.

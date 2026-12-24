@@ -129,6 +129,7 @@ select:focus-visible{outline:3px solid #e9ab46;outline-offset:3px}
 #rateNote{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
 #recording{display:flex;justify-content:space-between;align-items:baseline;gap:5px 12px;flex-wrap:wrap;margin-bottom:13px}
 #track{font-weight:600;font-size:18px;letter-spacing:-.3px}
+#referenceNote{font-size:13px;color:var(--sub);margin-top:3px}
 #player[inert]{opacity:.52}
 @media(max-width:540px){#quality{gap:7px 12px}#rateNote{width:100%;font-size:13px}}
 </style>
@@ -154,6 +155,7 @@ select:focus-visible{outline:3px solid #e9ab46;outline-offset:3px}
 <div id="quality" hidden>
 <label>Music
 <select id="collection" autocomplete="off">
+<option value="vocals">Vocal mixes · 3</option>
 <option value="odaq">Studio mixes · 3</option>
 <option value="extended">Original set · 6</option>
 </select></label>
@@ -167,7 +169,10 @@ select:focus-visible{outline:3px solid #e9ab46;outline-offset:3px}
 <option value="mixed">Per clip</option>
 </select></label>
 </div>
-<div id="recording"><span id="track"></span><span id="rateNote" role="status"></span></div>
+<div id="recording">
+<div><span id="track"></span><p id="referenceNote" hidden>R plays the 320 kbps MP3 before the test encode.</p></div>
+<span id="rateNote" role="status"></span>
+</div>
 <noscript>Enable JavaScript to use this comparison.</noscript>
 <div id="problem" role="status">Preparing audio…</div>
 <section id="player" hidden>
@@ -234,6 +239,6 @@ select:focus-visible{outline:3px solid #e9ab46;outline-offset:3px}
 <div id="saved" class="report"></div>
 <form method="dialog"><button autofocus>Close</button></form>
 </dialog>
-<script src="performance-results.js?v=odaq1"></script>
-<script src="player.js?v=odaq1"></script>
+<script src="performance-results.js?v=vocals1"></script>
+<script src="player.js?v=vocals1"></script>
 </body></html>

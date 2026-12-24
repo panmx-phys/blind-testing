@@ -8,7 +8,8 @@
   const abx = params.get("mode") === "abx";
   const debug = !abx && params.get("debug") === "1";
   const collection = $("collection");
-  let set = params.get("set") === "extended" ? "extended" : "odaq";
+  const requestedSet = params.get("set");
+  let set = Object.hasOwn(PerformanceResults.tracks,requestedSet) ? requestedSet : "vocals";
   collection.value = set;
   const rate = 48000, frames = 16 * rate;
   const pairs = ["AB", "AR", "BR"];
@@ -427,6 +428,7 @@
   function updateNote() {
     const t = trials[index];
     $("track").textContent = tracks[t.set][index];
+    $("referenceNote").hidden = t.set !== "vocals";
     const input = setting === "mixed" ? t.codec + " " + t.bitrateKbps + " kbps" : "All clips";
     const done = trials.filter(x => abx ? x.guess : x.choice).length;
     $("rateNote").textContent = input + (debug ? "" : " · " + done + "/" + trials.length + " answered");
@@ -444,7 +446,7 @@
 
   function audioPath(t, suffix) {
     const file = t.clip + "-" + suffix + ".js";
-    const root = t.set === "odaq" ? "odaq/" : "";
+    const root = t.set === "extended" ? "" : t.set + "/";
     const base = inputFor(t.set,t.clip,"mixed");
     // Every rate shares the same reference. Reuse existing equal-rate MP3 pairs.
     if (suffix === "r" || (t.codec === base.codec && t.bitrateKbps === base.bitrateKbps))

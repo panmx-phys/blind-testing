@@ -29,6 +29,7 @@ function checkAssets(directory, combinations, count) {
 (async () => {
   checkAssets("",49,153);
   checkAssets("odaq",25,78);
+  checkAssets("vocals",25,78);
   const browser = await chromium.launch({channel:"chrome", headless:true, args:["--mute-audio"]});
   try {
     const page = await browser.newPage();
@@ -61,8 +62,9 @@ function checkAssets(directory, combinations, count) {
     await loaded();
     assert.equal(await page.inputValue("#bitrate"),"48");
     assert.equal(await page.inputValue("#against"),"input");
-    assert.equal(await page.inputValue("#collection"),"odaq");
-    assert.equal(await page.innerText("#track"),"Easy Does It");
+    assert.equal(await page.inputValue("#collection"),"vocals");
+    assert.equal(await page.innerText("#track"),"Mate · Morning Light");
+    assert(await page.isVisible("#referenceNote"));
     for (const width of [320,375,1100]) {
       await page.setViewportSize({width,height:930});
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -85,10 +87,14 @@ function checkAssets(directory, combinations, count) {
     assert.equal(await page.inputValue("#start"),"0.00");
     assert.equal(await page.locator("#vote [aria-pressed=true]").count(),0);
     await select("collection","odaq");
+    assert.equal(await page.innerText("#track"),"Easy Does It");
+    assert(!await page.isVisible("#referenceNote"));
+    assert.equal(await page.locator("#vote [aria-pressed=true]").count(),0);
+    await select("collection","vocals");
     assert.equal(await page.textContent("#vote [aria-pressed=true]"),"A");
-    for (const [set,count,aac] of [["odaq",3,2],["extended",6,4]]) {
-      if (set==="extended") {
-        await page.goto(pathToFileURL(path.join(root,"width160","index.html")).href+"?set=extended");
+    for (const [set,count,aac] of [["vocals",3,2],["odaq",3,2],["extended",6,4]]) {
+      if (set!=="vocals") {
+        await page.goto(pathToFileURL(path.join(root,"width160","index.html")).href+"?set="+set);
         await loaded();
       }
       assert.equal(await page.textContent("#count"),"Clip 1 of "+count);
@@ -116,7 +122,7 @@ function checkAssets(directory, combinations, count) {
       assert.match(await reopen(ab),/1 choice/);
       assert.match(await reopen(ab.slice(1)),/Choose a complete/);
       const mixed = structuredClone(ab);
-      mixed[1].set = set==="odaq" ? "extended" : "odaq";
+      mixed[1].set = set==="odaq" ? "vocals" : "odaq";
       assert.match(await reopen(mixed),/Choose a complete/);
       await select("against","p01");
       await select("bitrate","mixed");
@@ -144,6 +150,10 @@ function checkAssets(directory, combinations, count) {
       await page.waitForSelector("#report table");
       const result = new RegExp(count+" of "+count+" X matches correct");
       assert.match(await page.innerText("#report"),result);
+      if (set==="vocals") {
+        const report = await page.innerText("#report");
+        for (const title of ["Vocal mixes","Morning Light","Let Me Go","Great Open Sea"]) assert(report.includes(title));
+      }
       const abx = await download("downloadABX");
       assert(abx.trials.every(t=>t.order.includes("Performance 01") && t.order.includes("Width 160 · 12,000")));
       assert.equal(abx.trials[aac-1].codec,"AAC");

@@ -5,11 +5,14 @@ const PerformanceResults = (() => {
   const candidate = "Width 160 · 12,000";
   const baseline = comparison => comparison === "p01" ? "Performance 01" : "Input";
   const bitrates = [32, 48, 64, 96, 128, 192, 256, 320];
+  const shortSet = [["MP3",48], ["AAC",48], ["MP3",64]];
   const defaults = {
-    odaq: [["MP3",48], ["AAC",48], ["MP3",64]],
+    vocals: shortSet,
+    odaq: shortSet,
     extended: [["MP3",48], ["MP3",64], ["MP3",48], ["AAC",48], ["MP3",48], ["MP3",64]]
   };
   const tracks = {
+    vocals: ["Mate · Morning Light", "STEEP · Let Me Go", "Wellington Sea Shanty Society · Great Open Sea"],
     odaq: ["Easy Does It", "Creature from the Blackjack Table", "Amateur on Purpose"],
     extended: ["Amazing Grace", "In the Meantime", "Turning Points", "Lead Me", "Red to Blue", "String Quintet in C major, K. 515"]
   };
@@ -24,7 +27,7 @@ const PerformanceResults = (() => {
     const fail = () => { throw Error("Select a complete Width 160 results export."); };
     if (!Array.isArray(trials)) fail();
     const set = trials[0]?.set;
-    if (!["odaq","extended"].includes(set)) fail();
+    if (typeof set !== "string" || !Object.hasOwn(tracks,set)) fail();
     const count = tracks[set].length;
     const comparison = trials[0]?.comparison;
     if (!["input","p01"].includes(comparison)) fail();
@@ -68,7 +71,7 @@ const PerformanceResults = (() => {
     const score = read(data);
     container.replaceChildren();
     add(container,"h2",score.abx ? "Width 160 · ABX results" : "Width 160 · A/B preferences");
-    const collection = score.set === "odaq" ? "Studio mixes" : "Original set";
+    const collection = {vocals:"Vocal mixes", odaq:"Studio mixes", extended:"Original set"}[score.set];
     add(container,"p",candidate + " vs " + score.other + " · " + collection + " · " + score.rows.length + " clips");
     add(container, "p", score.setting === "mixed" ?
       "Input bitrate varies by clip" : "Input bitrate · MP3 " + score.setting + " kbps");
