@@ -6,7 +6,12 @@ const PerformanceResults = (() => {
   const baseline = comparison => comparison === "p01" ? "Performance 01" : "Input";
   const bitrates = [32, 48, 64, 96, 128, 192, 256, 320];
   const defaults = {
+    odaq: [["MP3",48], ["AAC",48], ["MP3",64]],
     extended: [["MP3",48], ["MP3",64], ["MP3",48], ["AAC",48], ["MP3",48], ["MP3",64]]
+  };
+  const tracks = {
+    odaq: ["Easy Does It", "Creature from the Blackjack Table", "Amateur on Purpose"],
+    extended: ["Amazing Grace", "In the Meantime", "Turning Points", "Lead Me", "Red to Blue", "String Quintet in C major, K. 515"]
   };
   function inputFor(set, clip, setting) {
     const [codec, bitrateKbps] = setting === "mixed" ? defaults[set][clip-1] : ["MP3", setting];
@@ -18,13 +23,15 @@ const PerformanceResults = (() => {
     const trials = abx ? data.trials : data;
     const fail = () => { throw Error("Select a complete Width 160 results export."); };
     if (!Array.isArray(trials)) fail();
-    const set = "extended", count = 6;
+    const set = trials[0]?.set;
+    if (!["odaq","extended"].includes(set)) fail();
+    const count = tracks[set].length;
     const comparison = trials[0]?.comparison;
     if (!["input","p01"].includes(comparison)) fail();
     const labels = [baseline(comparison), candidate];
     if (trials.length !== count) fail();
     const setting = trials[0]?.setting ?? "mixed";
-    if (setting !== "mixed" && (set !== "extended" || !bitrates.includes(setting))) fail();
+    if (setting !== "mixed" && !bitrates.includes(setting)) fail();
     const clips = new Set();
     const rows = trials.map(t => {
       if (!Number.isInteger(t?.clip) || t.clip < 1 || t.clip > count || t.set !== set || t.comparison !== comparison || clips.has(t.clip) ||
@@ -61,8 +68,9 @@ const PerformanceResults = (() => {
     const score = read(data);
     container.replaceChildren();
     add(container,"h2",score.abx ? "Width 160 · ABX results" : "Width 160 · A/B preferences");
-    add(container,"p",candidate + " vs " + score.other + " · 6 clips");
-    if (score.set === "extended") add(container, "p", score.setting === "mixed" ?
+    const collection = score.set === "odaq" ? "Studio mixes" : "Original set";
+    add(container,"p",candidate + " vs " + score.other + " · " + collection + " · " + score.rows.length + " clips");
+    add(container, "p", score.setting === "mixed" ?
       "Input bitrate varies by clip" : "Input bitrate · MP3 " + score.setting + " kbps");
     if (score.abx) add(container,"p",score.correct+" of "+score.rows.length+" X matches correct. Each guess has two possible answers.");
     add(container,"h3","Blind preferences");
@@ -80,8 +88,8 @@ const PerformanceResults = (() => {
     for (const r of score.rows) {
       const row=add(body,"tr");
       const tail=score.abx ? [r.actual,r.guess,r.actual===r.guess?"Yes":"No"] : [r.revealed?"Yes":"No"];
-      for (const cell of [r.clip,r.input,r.a,r.b,r.preference,...tail]) add(row,"td",cell);
+      for (const cell of [tracks[score.set][r.clip-1],r.input,r.a,r.b,r.preference,...tail]) add(row,"td",cell);
     }
   }
-  return {format,read,show,bitrates,inputFor,candidate,baseline};
+  return {format,read,show,bitrates,inputFor,candidate,baseline,tracks};
 })();

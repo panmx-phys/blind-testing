@@ -127,6 +127,8 @@ select{color:var(--teal);background:white;border:1px solid #91aba2;border-radius
 select:focus-visible{outline:3px solid #e9ab46;outline-offset:3px}
 #quality label{display:flex;align-items:center;gap:8px}
 #rateNote{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+#recording{display:flex;justify-content:space-between;align-items:baseline;gap:5px 12px;flex-wrap:wrap;margin-bottom:13px}
+#track{font-weight:600;font-size:18px;letter-spacing:-.3px}
 #player[inert]{opacity:.52}
 @media(max-width:540px){#quality{gap:7px 12px}#rateNote{width:100%;font-size:13px}}
 </style>
@@ -150,6 +152,11 @@ select:focus-visible{outline:3px solid #e9ab46;outline-offset:3px}
 <p id="introText">Compare A and B. Switch to R to hear the reference at the same point.</p>
 </section>
 <div id="quality" hidden>
+<label>Music
+<select id="collection" autocomplete="off">
+<option value="odaq">Studio mixes · 3</option>
+<option value="extended">Original set · 6</option>
+</select></label>
 <label>Compare with
 <select id="against" autocomplete="off">
 <option value="input">Compressed input</option>
@@ -159,8 +166,8 @@ select:focus-visible{outline:3px solid #e9ab46;outline-offset:3px}
 <select id="bitrate" aria-describedby="rateNote" autocomplete="off">
 <option value="mixed">Per clip</option>
 </select></label>
-<span id="rateNote" role="status"></span>
 </div>
+<div id="recording"><span id="track"></span><span id="rateNote" role="status"></span></div>
 <noscript>Enable JavaScript to use this comparison.</noscript>
 <div id="problem" role="status">Preparing audio…</div>
 <section id="player" hidden>
@@ -227,6 +234,6 @@ select:focus-visible{outline:3px solid #e9ab46;outline-offset:3px}
 <div id="saved" class="report"></div>
 <form method="dialog"><button autofocus>Close</button></form>
 </dialog>
-<script src="performance-results.js"></script>
-<script src="player.js"></script>
+<script src="performance-results.js?v=odaq1"></script>
+<script src="player.js?v=odaq1"></script>
 </body></html>

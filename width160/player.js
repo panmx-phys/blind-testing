@@ -7,23 +7,25 @@
   against.value = params.get("vs") === "p01" ? "p01" : "input";
   const abx = params.get("mode") === "abx";
   const debug = !abx && params.get("debug") === "1";
-  const set = "extended";
+  const collection = $("collection");
+  let set = params.get("set") === "extended" ? "extended" : "odaq";
+  collection.value = set;
   const rate = 48000, frames = 16 * rate;
   const pairs = ["AB", "AR", "BR"];
   const slots = abx ? ["A","B","X","R"] : debug ? ["A", "B", "R", ...pairs] : ["A", "B", "R"];
   const readings = new Map();
   const sessions = new Map();
-  const {bitrates, inputFor, candidate, baseline} = PerformanceResults;
+  const {bitrates, inputFor, candidate, baseline, tracks} = PerformanceResults;
   const requested = Number(params.get("bitrate"));
   let setting = params.get("bitrate") === "mixed" ? "mixed" :
     bitrates.includes(requested) ? requested : 48;
-  const sessionKey = () => against.value + "-" + setting;
+  const sessionKey = () => set + "-" + against.value + "-" + setting;
   function sessionFor() {
     const key = sessionKey();
     if (!sessions.has(key)) {
       const comparison = against.value;
       const other = baseline(comparison);
-      const rows = Array.from({length: 6}, (_, i) => {
+      const rows = tracks[set].map((_, i) => {
         const order = Math.random() < .5 ? [other,candidate] : [candidate,other];
         const row = {set, clip:i+1, order, comparison, setting, ...inputFor(set,i+1,setting)};
         if (abx) row.actual = Math.random() < .5 ? "A" : "B";
@@ -409,7 +411,7 @@
 
   function shortcuts(e) {
     if (!ready || drag || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
-    if (e.target === $("bitrate") || e.target === against || e.target?.type === "number" || e.target?.isContentEditable) return;
+    if (e.target?.tagName === "SELECT" || e.target?.type === "number" || e.target?.isContentEditable) return;
     const letter = e.key.toUpperCase();
     if (slots.includes(letter)) { e.preventDefault(); choose(letter); }
     else if (/^\d$/.test(e.key) && presets[Number(e.key)]) {
@@ -424,6 +426,7 @@
 
   function updateNote() {
     const t = trials[index];
+    $("track").textContent = tracks[t.set][index];
     const input = setting === "mixed" ? t.codec + " " + t.bitrateKbps + " kbps" : "All clips";
     const done = trials.filter(x => abx ? x.guess : x.choice).length;
     $("rateNote").textContent = input + (debug ? "" : " · " + done + "/" + trials.length + " answered");
@@ -441,11 +444,12 @@
 
   function audioPath(t, suffix) {
     const file = t.clip + "-" + suffix + ".js";
-    const base = inputFor(set,t.clip,"mixed");
+    const root = t.set === "odaq" ? "odaq/" : "";
+    const base = inputFor(t.set,t.clip,"mixed");
     // Every rate shares the same reference. Reuse existing equal-rate MP3 pairs.
     if (suffix === "r" || (t.codec === base.codec && t.bitrateKbps === base.bitrateKbps))
-      return "long/" + file;
-    return "mp3/" + t.bitrateKbps + "/" + file;
+      return root + "long/" + file;
+    return root + "mp3/" + t.bitrateKbps + "/" + file;
   }
 
   // Each payload belongs to its own script element, even during fast switches.
@@ -476,9 +480,10 @@
     });
   }
 
-  let loading, loadedIndex, resume = false;
+  let loading, loadedTrack, resume = false;
   async function show(n, preserve = false) {
-    preserve = preserve && loadedIndex === n;
+    const trackKey = set + "-" + n;
+    preserve = preserve && loadedTrack === trackKey;
     loading?.abort();
     const request = loading = new AbortController();
     resume = preserve && (resume || !!clock?.live);
@@ -491,6 +496,7 @@
     $("player").inert = true;
     $("abxResults").hidden = true;
     $("introText").hidden = false;
+    $("recording").hidden = false;
     $("labels").open = false;
     $("privacy").textContent = "Labels hidden";
     $("lock").setAttribute("d","M5.8 9V6a4.2 4.2 0 1 1 8.4 0v3");
@@ -505,7 +511,7 @@
         return b;
       }));
       if (request !== loading) return;
-      loadedIndex = n;
+      loadedTrack = trackKey;
       buffers = next;
     } catch {
       if (request !== loading) return;
@@ -580,7 +586,7 @@
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
     const suffix = setting === "mixed" ? "" : "-mp3-" + setting;
-    a.download = "width160-12000-vs-" + against.value + "-" + name + (suffix || "-mixed") + ".json";
+    a.download = "width160-12000-" + set + "-vs-" + against.value + "-" + name + (suffix || "-mixed") + ".json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href),5000);
   }
@@ -601,14 +607,14 @@
     $("abxResults").hidden = false;
     $("count").textContent = "Results";
     $("introText").hidden = true;
+    $("recording").hidden = true;
     $("privacy").textContent = "Labels revealed";
     $("lock").setAttribute("d","M5.8 9V6a4.2 4.2 0 1 1 8.4 0");
     $("report").focus();
   }
   $("instructions").textContent = abx
-    ? "Identify X on all " + trials.length + " clips to see the answers. Nothing is submitted automatically."
-    : "Choose for all " + trials.length +
-    " clips to save your answers. Nothing is submitted automatically.";
+    ? "Identify X on every clip to see the answers. Nothing is submitted automatically."
+    : "Choose for every clip to save your answers. Nothing is submitted automatically.";
   if (debug) {
     $("mode").textContent = "Difference check";
     $("introText").textContent = "A, B and R play normally. Each pair plays only the difference, scaled for listening. Voting is off.";
@@ -620,8 +626,9 @@
     const url = new URL(location.href);
     url.searchParams.set("bitrate", setting);
     url.searchParams.set("vs", against.value);
+    url.searchParams.set("set", set);
     if (location.protocol !== "file:") history.replaceState(null, "", url);
-    const query = "bitrate=" + setting + "&vs=" + against.value;
+    const query = "bitrate=" + setting + "&vs=" + against.value + "&set=" + set;
     $("preferenceLink").href = "index.html?" + query;
     $("abxLink").href = $("newTest").href = "index.html?mode=abx&" + query;
   }
@@ -631,7 +638,10 @@
     select.value = String(setting);
     $("quality").hidden = false;
     syncLinks();
-    select.onchange = against.onchange = event => {
+    select.onchange = against.onchange = collection.onchange = event => {
+      const changed = set !== collection.value;
+      set = collection.value;
+      if (changed) index = 0;
       setting = Number(select.value) || "mixed";
       if (event.target.matches(":focus:not(:focus-visible)")) event.target.blur();
       trials = sessionFor();
@@ -645,10 +655,10 @@
         updateNote();
         showReport();
       } else {
-        show(index, true);
+        show(index, !changed);
       }
     };
-    if (!debug) $("instructions").textContent += " Each comparison and bitrate has separate answers. Save before changing modes or closing the tab.";
+    if (!debug) $("instructions").textContent += " Each music set, comparison and bitrate has separate answers. Save before changing modes or closing the tab.";
   }
   setupLoops();
   $("play").onclick = toggle;

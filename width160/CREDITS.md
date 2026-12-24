@@ -1,6 +1,22 @@
 # Recording credits
 
-The Width 160 listening test uses the six Performance 01 recordings in this order.
+## Studio mixes
+
+These three recordings come from the Netflix collection in [ODAQ v1](https://doi.org/10.5281/zenodo.10405774), published on 30 December 2023 by Fraunhofer IIS and Netflix. The date refers to the dataset release. The original recording dates are unspecified.
+
+| Clip | Recording by Netflix | Source file | Instruments and style |
+| --- | --- | --- | --- |
+| 1 | Easy Does It | `Easy_Does_It.wav` | R&B with guitar, piano, claps and drums |
+| 2 | Creature from the Blackjack Table | `CreatureFromTheBlackjackTable.wav` | Downtempo swing with flute, conga and ride cymbal |
+| 3 | Amateur on Purpose | `AmateurOnPurpose.wav` | Playful instrumental production |
+
+Netflix provides each of these excerpts under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), as listed in ODAQ’s `_detailed_license.csv`. The three excerpts and their audio adaptations here are under the same noncommercial license. The originals were previously cut and scaled. This test uses the unprocessed ODAQ files, selects 16 seconds, adjusts gain, creates MP3 and AAC transfers and applies the two restoration models. All versions have matched stereo levels and fades and are delivered in lossless FLAC. No endorsement is implied.
+
+Credit Matteo Torcoli, Chih-Wei Wu, Sascha Dick, Phillip A. Williams, Mhd Modar Halimeh, William Wolcott and Emanuël A. P. Habets, *ODAQ: Open Dataset of Audio Quality*, ICASSP 2024. This independent test uses no ODAQ listener scores.
+
+## Original set
+
+The six Performance 01 recordings appear in this order.
 
 | Clip | Recording | Source |
 | --- | --- | --- |
