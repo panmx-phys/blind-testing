@@ -1,0 +1,840 @@
+{
+  "checkpoint": "32eb9d2f4d819cf748e495282e47ee22ef8dd5d42f1301effbbb4ae7886a19c2",
+  "step": 12000,
+  "mode": "stereo250",
+  "renders": [
+    {
+      "clip": 1,
+      "source": "vocal",
+      "prefix": "long/1-",
+      "codec": "mp3",
+      "kbps": 48,
+      "input_rms_error": 8.808184441575661e-06,
+      "sha256": {
+        "0": "cbb86745265998636b70ceed43c069579ac703cfa1af9c5a680ae117d8a20db6",
+        "p": "1be6fd284fb275d3ab5b2cdb35d917bb1645d36d69b906a1db8b37bbb467c4cc",
+        "n": "635b02ea487eb0b1479cc97d3e39eaf1e1a01640d453457c5e2ce72dd25a9d04",
+        "r": "7fc0886abf506311296bd191bc5e7d14a24ef365f6edd149788304c7f590046a"
+      },
+      "peak": 0.51776123046875,
+      "spread_db": 2.28027436222078e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 1,
+      "source": "vocal",
+      "prefix": "mp3/64/1-",
+      "codec": "mp3",
+      "kbps": 64,
+      "input_rms_error": 8.806659453242847e-06,
+      "sha256": {
+        "0": "1b7ee5a634024be3170227e2215346708a6d37bda6a6cd1e2f5d6d48556fa466",
+        "p": "5679a5f863383be87713870c951f03402b11dbe4bd67a9bac149ac0252afc5d7",
+        "n": "8ce7226f268fcde7459754061601f3cfa336b59ff258588b3eb90e4f874a3192",
+        "r": "7fc0886abf506311296bd191bc5e7d14a24ef365f6edd149788304c7f590046a"
+      },
+      "peak": 0.505340576171875,
+      "spread_db": 6.867851460867769e-07,
+      "lag_samples": 0
+    },
+    {
+      "clip": 1,
+      "source": "vocal",
+      "prefix": "mp3/128/1-",
+      "codec": "mp3",
+      "kbps": 128,
+      "input_rms_error": 8.811999011759533e-06,
+      "sha256": {
+        "0": "eb639a3ec8beaa86091cedc4bf7dac779c563664fa9d533d64d304bba771801a",
+        "p": "4b4481ff1da43773d44806756e9ebdf556ecff4476e60fc3745a2d69854acbf2",
+        "n": "2fe4708c37ddf90e9eee4a7d51b113873eb2fe8d15a20acc6be4df914f7e1c9b",
+        "r": "7fc0886abf506311296bd191bc5e7d14a24ef365f6edd149788304c7f590046a"
+      },
+      "peak": 0.514862060546875,
+      "spread_db": 5.642935434480023e-07,
+      "lag_samples": 0
+    },
+    {
+      "clip": 1,
+      "source": "vocal",
+      "prefix": "mp3/32/1-",
+      "codec": "mp3",
+      "kbps": 32,
+      "input_rms_error": 8.806434433930223e-06,
+      "sha256": {
+        "0": "11c49207ba9221844e7093399c26ed8aad92b1c5a01b43a0d1629921b2b68718",
+        "p": "d3703996332b4084380ebaa0b27031c02f086274c042ae102ba302fd9cee7210",
+        "n": "dab22c438cc7ce9a6d2e53ff3c8426a18e1f8f51b84b71cea94d1a9f9fc85283",
+        "r": "7fc0886abf506311296bd191bc5e7d14a24ef365f6edd149788304c7f590046a"
+      },
+      "peak": 0.52679443359375,
+      "spread_db": 1.607688069782398e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 1,
+      "source": "vocal",
+      "prefix": "mp3/96/1-",
+      "codec": "mp3",
+      "kbps": 96,
+      "input_rms_error": 8.81123153518241e-06,
+      "sha256": {
+        "0": "eb854cf35a0490ab69e7fe0023619d584f8b6b2a9eb1db0a77da3880001bb0ea",
+        "p": "8c548cc7434f109f3c56991c1e10cf16a0dfe81b77f72f6791bed10f82c2b06e",
+        "n": "9dcfabf42bdcef6c1dc9054ae5787e0624b3cecb9cf66330792b83cb9b62c3dd",
+        "r": "7fc0886abf506311296bd191bc5e7d14a24ef365f6edd149788304c7f590046a"
+      },
+      "peak": 0.538818359375,
+      "spread_db": 1.7003614836141878e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 1,
+      "source": "vocal",
+      "prefix": "mp3/192/1-",
+      "codec": "mp3",
+      "kbps": 192,
+      "input_rms_error": 8.809791229946222e-06,
+      "sha256": {
+        "0": "b3edd349d92e60a01525f1519d6689732c05fcb0b5098c57d2aa70f43326dad9",
+        "p": "d50a112304b443fa4c7bcffb5a861bce74bc82625366876277717326a47c8ec3",
+        "n": "ed10bbc75b5421f78a0c61999fbabaef9a7e6cbd4934fb6a67b079509b981bb9",
+        "r": "7fc0886abf506311296bd191bc5e7d14a24ef365f6edd149788304c7f590046a"
+      },
+      "peak": 0.505340576171875,
+      "spread_db": 1.3076992537719434e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 1,
+      "source": "vocal",
+      "prefix": "mp3/256/1-",
+      "codec": "mp3",
+      "kbps": 256,
+      "input_rms_error": 8.805551009727296e-06,
+      "sha256": {
+        "0": "80dfad6920803b0adbfb8d78518313408fcb9eacffeb6b3fab42e293714ccea6",
+        "p": "11de6a0df1a7f3f03b3dad6f561ddadd7be6260ca043ab88bb8e80f5c6cf66df",
+        "n": "f42891f1781ce1683065d76bef11385d7deb0b3f9ae4cc052b6092a1ff1cf17a",
+        "r": "7fc0886abf506311296bd191bc5e7d14a24ef365f6edd149788304c7f590046a"
+      },
+      "peak": 0.506195068359375,
+      "spread_db": 1.2581901991381983e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 1,
+      "source": "vocal",
+      "prefix": "mp3/320/1-",
+      "codec": "mp3",
+      "kbps": 320,
+      "input_rms_error": 8.809917664772048e-06,
+      "sha256": {
+        "0": "1d910c02064f26fcd35b8479896a325d35b7f9f5889198e98abd66427c2b85df",
+        "p": "14b3d3f6ccaa987544d5f6702d159704536e9d9624c238910e2bce7ac280a5da",
+        "n": "91020dd84d7e34535a23dec8ec1f2f23b90b33074d424f40dceab1f26edb2028",
+        "r": "7fc0886abf506311296bd191bc5e7d14a24ef365f6edd149788304c7f590046a"
+      },
+      "peak": 0.505340576171875,
+      "spread_db": 4.976655354482773e-07,
+      "lag_samples": 0
+    },
+    {
+      "clip": 2,
+      "source": "InTheMeantime",
+      "prefix": "mp3/48/2-",
+      "codec": "mp3",
+      "kbps": 48,
+      "input_rms_error": 8.811338282757459e-06,
+      "sha256": {
+        "0": "4e5472340628b2a9d57c22be8882245fe8e9f1537bbb776e6fafa4a911425475",
+        "p": "7346dc977cf63ab12f66cd5259a81566a2716330600fc9abb775df2b36ff464d",
+        "n": "a36b88f0d4930229853ead801fb67520a41501808a0ab7519479253366c71702",
+        "r": "4dd8b05d9df7c9c94c719aa9bfe8ea4778bf0b1abe0def10aa41325016068844"
+      },
+      "peak": 0.77728271484375,
+      "spread_db": 5.734506522969696e-07,
+      "lag_samples": 0
+    },
+    {
+      "clip": 2,
+      "source": "InTheMeantime",
+      "prefix": "long/2-",
+      "codec": "mp3",
+      "kbps": 64,
+      "input_rms_error": 8.80788525948125e-06,
+      "sha256": {
+        "0": "37fab481219c30a8b6613c363cef5dd47fffd8023138859c700198d6561dbc51",
+        "p": "3180fa6e80dca4afcdb809020c99b606642ca8f779c3d9d706edf206f1447ada",
+        "n": "399877f261593c8450553181f523135add6b54ac62bf4a9defa026447fac6ef0",
+        "r": "4dd8b05d9df7c9c94c719aa9bfe8ea4778bf0b1abe0def10aa41325016068844"
+      },
+      "peak": 0.77728271484375,
+      "spread_db": 1.7660376911976527e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 2,
+      "source": "InTheMeantime",
+      "prefix": "mp3/128/2-",
+      "codec": "mp3",
+      "kbps": 128,
+      "input_rms_error": 8.805321959163607e-06,
+      "sha256": {
+        "0": "d0c845a10e40f80838a4f5aa55ac65123d5da95422a370992f08d86f3c459378",
+        "p": "4fe0e551a977dfac15715ae2b289c855d9e7c8c1edc460debf06df1a2eb996ec",
+        "n": "59ea1220923032a89d1cb1937006a856baf3d1c10802043df960d4e13b2c5595",
+        "r": "4dd8b05d9df7c9c94c719aa9bfe8ea4778bf0b1abe0def10aa41325016068844"
+      },
+      "peak": 0.77728271484375,
+      "spread_db": 8.042845536238019e-07,
+      "lag_samples": 0
+    },
+    {
+      "clip": 2,
+      "source": "InTheMeantime",
+      "prefix": "mp3/32/2-",
+      "codec": "mp3",
+      "kbps": 32,
+      "input_rms_error": 8.810890797565567e-06,
+      "sha256": {
+        "0": "12876e1c940779397a7c63a5fbfe311a76ea0e09d583fa32a70cd6315f1ede3c",
+        "p": "eb860ccb5bffcfa0dbb5a31eea5f5b345e728c922097fa3230944c64f00d6574",
+        "n": "3785d51717795ee5e3be67406896d6349dd9bd336273ca789345f66317085145",
+        "r": "4dd8b05d9df7c9c94c719aa9bfe8ea4778bf0b1abe0def10aa41325016068844"
+      },
+      "peak": 0.77728271484375,
+      "spread_db": 1.7054997130117044e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 2,
+      "source": "InTheMeantime",
+      "prefix": "mp3/96/2-",
+      "codec": "mp3",
+      "kbps": 96,
+      "input_rms_error": 8.807793544464762e-06,
+      "sha256": {
+        "0": "3a3d99b4a6fa2ac0cd6a821ae3f569f13e0c7511d68205b99f3c9d5667bdc31c",
+        "p": "a53f01f79c12590a645c0f0fd63a8aa2027de32eed01d88073adb0a64abdf169",
+        "n": "f4e0f4a3ad2ac3543349d64222dc4753c2e29ded18c5fa909aaa98a78fd66cce",
+        "r": "4dd8b05d9df7c9c94c719aa9bfe8ea4778bf0b1abe0def10aa41325016068844"
+      },
+      "peak": 0.802734375,
+      "spread_db": 2.1830284353541174e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 2,
+      "source": "InTheMeantime",
+      "prefix": "mp3/192/2-",
+      "codec": "mp3",
+      "kbps": 192,
+      "input_rms_error": 8.815562405202266e-06,
+      "sha256": {
+        "0": "2e6f08fb3d5ac8f38f7c166fcee8d89453fc935b0ab4c3b8c6430426cb282793",
+        "p": "bb53afa738b9fccef86da506a2f5dbda0b5b516f887630b85ad415a8ae0119dc",
+        "n": "e4dfd5f7eef6d7f4fbb9687d3b153a1f8b900e5f388d685afc0e62e58e765b3a",
+        "r": "4dd8b05d9df7c9c94c719aa9bfe8ea4778bf0b1abe0def10aa41325016068844"
+      },
+      "peak": 0.782196044921875,
+      "spread_db": 1.625713409225682e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 2,
+      "source": "InTheMeantime",
+      "prefix": "mp3/256/2-",
+      "codec": "mp3",
+      "kbps": 256,
+      "input_rms_error": 8.80851670583062e-06,
+      "sha256": {
+        "0": "95b6f4f9ca3d00a8020c78b97efb5eb06028136b7c452ac2ea866476af0b3462",
+        "p": "d447ea3b171d519476b442136217cdb54f8abb690455f460fe98d1c3807c0e45",
+        "n": "d5d6863a8ee3bf711681fea2118c15ba70956ba3d2899c6c6fcec32a14e81c91",
+        "r": "4dd8b05d9df7c9c94c719aa9bfe8ea4778bf0b1abe0def10aa41325016068844"
+      },
+      "peak": 0.786773681640625,
+      "spread_db": 2.0428238229897033e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 2,
+      "source": "InTheMeantime",
+      "prefix": "mp3/320/2-",
+      "codec": "mp3",
+      "kbps": 320,
+      "input_rms_error": 8.804267064615832e-06,
+      "sha256": {
+        "0": "f17af186879c70078604f7b096cfbba9ac409b5489c6bd58b2b5e69c5e865fe3",
+        "p": "fc76d8dc6df9505231634a244cb9db5791b3f00e3668899af23c94811c8ad7f1",
+        "n": "088a1aa44914e77af2c938c4da7c84fd6dda0594c0e862e62f5a7e11e656ad3c",
+        "r": "4dd8b05d9df7c9c94c719aa9bfe8ea4778bf0b1abe0def10aa41325016068844"
+      },
+      "peak": 0.7784423828125,
+      "spread_db": 1.7175157083215709e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 3,
+      "source": "jazz",
+      "prefix": "long/3-",
+      "codec": "mp3",
+      "kbps": 48,
+      "input_rms_error": 8.808115024791545e-06,
+      "sha256": {
+        "0": "4fe92e0ed8241ae8e7dbabe5ddf21ed21423731b6798690d7982d507f79401e6",
+        "p": "f1c85b3a40b8a4be69cec1f56e861dda00679b545f45f8395d209c6ca029428f",
+        "n": "ba80cf9d0f6bed2ab817c5e3290c41eeff92cef60c322060aac0c2b02d22c865",
+        "r": "f36ded6bad2a0021d1463a4dcf2f9ba01eba9358162eb7459ae12338e1915201"
+      },
+      "peak": 0.83392333984375,
+      "spread_db": 1.6279930825646716e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 3,
+      "source": "jazz",
+      "prefix": "mp3/64/3-",
+      "codec": "mp3",
+      "kbps": 64,
+      "input_rms_error": 8.810354916905854e-06,
+      "sha256": {
+        "0": "ceab0e3d7c014efddd1e1f8d73f37fcb5220e5ef327f13764a8ca36e6373d474",
+        "p": "967ede2f2220282656262edb74910193b74874fbf3640a6f882a7f8ae91ae9aa",
+        "n": "02a0e3d50dfe0dbb6339c20bd9825468972892a11c3451caa44534a6d83d154c",
+        "r": "f36ded6bad2a0021d1463a4dcf2f9ba01eba9358162eb7459ae12338e1915201"
+      },
+      "peak": 0.8448486328125,
+      "spread_db": 1.0644441950091732e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 3,
+      "source": "jazz",
+      "prefix": "mp3/128/3-",
+      "codec": "mp3",
+      "kbps": 128,
+      "input_rms_error": 8.80445383507424e-06,
+      "sha256": {
+        "0": "06710027c0d7c766ff2153f0f666a78d22a2d288fe0bcef7aa1558de1595b2fa",
+        "p": "3f14cacc31ccc1c2a55e18aee6fadd296058cbe6a55e55eb125f3f2f59ee1204",
+        "n": "26431e69232166f657f22182a46c213750751a58e3be9447c639ed534d37f852",
+        "r": "f36ded6bad2a0021d1463a4dcf2f9ba01eba9358162eb7459ae12338e1915201"
+      },
+      "peak": 0.83892822265625,
+      "spread_db": 2.692158851402837e-07,
+      "lag_samples": 0
+    },
+    {
+      "clip": 3,
+      "source": "jazz",
+      "prefix": "mp3/32/3-",
+      "codec": "mp3",
+      "kbps": 32,
+      "input_rms_error": 8.811337206192095e-06,
+      "sha256": {
+        "0": "837a897d286d01fbadb66821a6d31ebdedcb508e3770fc674562c6b86b69dd92",
+        "p": "c9efc8fa24bbf1b4ed086bbd8451bbd50b782d2bcdbb31edd89e76c8ae5d6ce6",
+        "n": "423dae32e729dfafa49e499d6cdf9985f3c615034f9b0284e2ddedd7d6e4e7ce",
+        "r": "f36ded6bad2a0021d1463a4dcf2f9ba01eba9358162eb7459ae12338e1915201"
+      },
+      "peak": 0.8238525390625,
+      "spread_db": 8.655668999324462e-07,
+      "lag_samples": 0
+    },
+    {
+      "clip": 3,
+      "source": "jazz",
+      "prefix": "mp3/96/3-",
+      "codec": "mp3",
+      "kbps": 96,
+      "input_rms_error": 8.810254019404924e-06,
+      "sha256": {
+        "0": "928992c7a31fc0fe0e4b3a21352746df1160b6e1ae21f44372c4a388610898b8",
+        "p": "3e2cbf70d1979589bf0e3ec5739dab194bd13f7ca1d6af9c524b6ae0ee2f5266",
+        "n": "4c53f77a085e0188b26527c2d813eff2b61b0903c9bd3b386d14c5c526862c0c",
+        "r": "f36ded6bad2a0021d1463a4dcf2f9ba01eba9358162eb7459ae12338e1915201"
+      },
+      "peak": 0.8253173828125,
+      "spread_db": 1.2038976677786195e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 3,
+      "source": "jazz",
+      "prefix": "mp3/192/3-",
+      "codec": "mp3",
+      "kbps": 192,
+      "input_rms_error": 8.803588926617136e-06,
+      "sha256": {
+        "0": "5cf0def07dc5a01336a94814ba1937af2f5e6c809cae32f2e51df4aed174268c",
+        "p": "75e5e4ab2886785fbc6bca6b34a8ea8817db854bbe0e33b025fa707556c7f9b1",
+        "n": "7adeb8bf48a8f5b27b7777a8ef6b87eb90478d402dbeea59ecdb5e8d0203dd7e",
+        "r": "f36ded6bad2a0021d1463a4dcf2f9ba01eba9358162eb7459ae12338e1915201"
+      },
+      "peak": 0.8238525390625,
+      "spread_db": 1.2550286960788526e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 3,
+      "source": "jazz",
+      "prefix": "mp3/256/3-",
+      "codec": "mp3",
+      "kbps": 256,
+      "input_rms_error": 8.80842606719874e-06,
+      "sha256": {
+        "0": "ee49569d6cf543035ffa4e34ff1e4876fda5f09616787c49e088e90f907f4697",
+        "p": "55bd4f28de5aadad2fd540d8eb2e44b7c0feb4e6f00870fa0e67dbd91df61b8c",
+        "n": "bc58ae3b54dbc5c5a018747221b49475be7f92454563e73183567227ec5cc24c",
+        "r": "f36ded6bad2a0021d1463a4dcf2f9ba01eba9358162eb7459ae12338e1915201"
+      },
+      "peak": 0.83349609375,
+      "spread_db": 1.509384439657424e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 3,
+      "source": "jazz",
+      "prefix": "mp3/320/3-",
+      "codec": "mp3",
+      "kbps": 320,
+      "input_rms_error": 8.805372264058297e-06,
+      "sha256": {
+        "0": "fa2d41a1ca475b8082ccf0bea88c62a9379b94e96aa80e8ab608dde64a28c7a1",
+        "p": "d63c58a64f65d7bb15feba761cc86769d36cf8a85c25f261dba1c376cb657345",
+        "n": "169e6fd268653cb38a08458f3f408f16c739be63c5d318278910aec012ba8b06",
+        "r": "f36ded6bad2a0021d1463a4dcf2f9ba01eba9358162eb7459ae12338e1915201"
+      },
+      "peak": 0.8238525390625,
+      "spread_db": 1.3706473502850258e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 4,
+      "source": "LeadMe",
+      "prefix": "mp3/48/4-",
+      "codec": "mp3",
+      "kbps": 48,
+      "input_rms_error": 8.806189117118889e-06,
+      "sha256": {
+        "0": "c34ccbda70f54dd6e204b3448278c88b1886d19ccf92404ee9752a4ef75bacc9",
+        "p": "ef0dd0ac8bf87d37f44cda81912c611f5d0fbc48ae19cbb095e7961c37a56162",
+        "n": "dcb196144885f4c665c7388360e081b9ecb0e1643e51ee9b17f74377416af08b",
+        "r": "caf7d471cbfd585ddb5a049963465ddc87544bb08c92ca9acf17f1f880e3009e"
+      },
+      "peak": 0.905029296875,
+      "spread_db": 1.2759747498591878e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 4,
+      "source": "LeadMe",
+      "prefix": "mp3/64/4-",
+      "codec": "mp3",
+      "kbps": 64,
+      "input_rms_error": 8.806412398057152e-06,
+      "sha256": {
+        "0": "d4bf3fabbba23750fa484d6a38c94074cdf2765098ca67a1c21fd9269bb8f8ee",
+        "p": "7906f6523cb5cd63231f51f11cfcc83b9f725e649217d8cccf3025969a12c91e",
+        "n": "80a7ea6fcb27b2fb9555228bbd62bd63634c296aa63be5b8808b8893c31812fa",
+        "r": "caf7d471cbfd585ddb5a049963465ddc87544bb08c92ca9acf17f1f880e3009e"
+      },
+      "peak": 0.901641845703125,
+      "spread_db": 1.0583738223601813e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 4,
+      "source": "LeadMe",
+      "prefix": "mp3/128/4-",
+      "codec": "mp3",
+      "kbps": 128,
+      "input_rms_error": 8.809674962393817e-06,
+      "sha256": {
+        "0": "b56dfc91fc0f37cda686bf9d03d9027d84c2ed632f2dcb5be63c3411c35a8eb6",
+        "p": "dd19175261d53d2c0a81a6a0ab4d16c99636f8a0cd933794cb58365429b3cb61",
+        "n": "c7fb00b5c5812c73e445d1fa04e11e24996e0bdc638898e9b03158454fdec46e",
+        "r": "caf7d471cbfd585ddb5a049963465ddc87544bb08c92ca9acf17f1f880e3009e"
+      },
+      "peak": 0.89508056640625,
+      "spread_db": 1.5992027933009467e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 4,
+      "source": "LeadMe",
+      "prefix": "mp3/32/4-",
+      "codec": "mp3",
+      "kbps": 32,
+      "input_rms_error": 8.811428511602034e-06,
+      "sha256": {
+        "0": "d959d246432f4d7704392bf5b6a59b4c5b0e3caa8694438777b19c656c17efed",
+        "p": "dfb06d6ce1374e3443232f1e5844b994358fcff72af0417dad7c4b3fb2706880",
+        "n": "5a49b0363686b96a860900409f8e78365f8980ced72490e33f089f903b7accae",
+        "r": "caf7d471cbfd585ddb5a049963465ddc87544bb08c92ca9acf17f1f880e3009e"
+      },
+      "peak": 0.906982421875,
+      "spread_db": 1.6613207449722722e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 4,
+      "source": "LeadMe",
+      "prefix": "mp3/96/4-",
+      "codec": "mp3",
+      "kbps": 96,
+      "input_rms_error": 8.807600389918644e-06,
+      "sha256": {
+        "0": "c1c1b7ae69d56e05fab6037567ce2993bd9e62dd22515104900dcb8ac07f58c3",
+        "p": "3b81a4816c079e9eaa5c5ab1a9dfa23edcf9b5034c1373d5e842e463966683a7",
+        "n": "8753ca2ea412d81bab5f3e144e9829773c8315a658e6bbaa3d497ea0c5a28d34",
+        "r": "caf7d471cbfd585ddb5a049963465ddc87544bb08c92ca9acf17f1f880e3009e"
+      },
+      "peak": 0.893829345703125,
+      "spread_db": 2.0449485944595835e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 4,
+      "source": "LeadMe",
+      "prefix": "mp3/192/4-",
+      "codec": "mp3",
+      "kbps": 192,
+      "input_rms_error": 8.812286949465237e-06,
+      "sha256": {
+        "0": "a6a41e037a72643693af5fdb192037c4eada3420430c0499030760b454c93fff",
+        "p": "56f5c6adfa5db90c3227a44d0b418c7ad2f0848f25af45bf238aa865b5427693",
+        "n": "7541b69e9f5c723e68321e8db9ce79addc0021890ba2f2481cc89f14dd60fe15",
+        "r": "caf7d471cbfd585ddb5a049963465ddc87544bb08c92ca9acf17f1f880e3009e"
+      },
+      "peak": 0.893829345703125,
+      "spread_db": 1.260047714168877e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 4,
+      "source": "LeadMe",
+      "prefix": "mp3/256/4-",
+      "codec": "mp3",
+      "kbps": 256,
+      "input_rms_error": 8.811054048605451e-06,
+      "sha256": {
+        "0": "05dfc100eeea54b48ed39061da89b5b00d5d01882b583e1eb596e0cc6fc39fa9",
+        "p": "db723e6a63a4f3e27d3bf08d5f907f40e98b67a11e2c5bcf6f214caabcd4e21b",
+        "n": "8bf4211887a70a55654224655e2532ee26ad63b2608fe695e7adf28e5e54f616",
+        "r": "caf7d471cbfd585ddb5a049963465ddc87544bb08c92ca9acf17f1f880e3009e"
+      },
+      "peak": 0.893829345703125,
+      "spread_db": 9.507311027334708e-07,
+      "lag_samples": 0
+    },
+    {
+      "clip": 4,
+      "source": "LeadMe",
+      "prefix": "mp3/320/4-",
+      "codec": "mp3",
+      "kbps": 320,
+      "input_rms_error": 8.810099926721356e-06,
+      "sha256": {
+        "0": "6f86cab6ae19bf756846aa08cf82c0d15d64a28baa1db66a921f293959750eca",
+        "p": "b51618e2de11f59ea123cb1f6b336ea46ea308844b7c8de4282d75dabbb8b8e9",
+        "n": "0015cf2f8cfeec7f0a8c0ce53d726b50d6d3bbf9b48b65d832a0b56b37d85ff8",
+        "r": "caf7d471cbfd585ddb5a049963465ddc87544bb08c92ca9acf17f1f880e3009e"
+      },
+      "peak": 0.89605712890625,
+      "spread_db": 1.6987959199354918e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 4,
+      "source": "LeadMe",
+      "prefix": "long/4-",
+      "codec": "aac",
+      "kbps": 48,
+      "input_rms_error": 8.80971785027387e-06,
+      "sha256": {
+        "0": "ac1c5c485236bee27833619dc67a432ad8da0852601e246fefd5cc94c8d46670",
+        "p": "6241d884ec8dd592a64b62ed41d7c3a358fd8ca79b489ee002ce47903e227838",
+        "n": "51eed8335f32052e22b37304efcc9b8d81dce72b510f30bc163ff264fdd16077",
+        "r": "caf7d471cbfd585ddb5a049963465ddc87544bb08c92ca9acf17f1f880e3009e"
+      },
+      "peak": 0.899993896484375,
+      "spread_db": 2.4480820144390236e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 5,
+      "source": "RedToBlue",
+      "prefix": "long/5-",
+      "codec": "mp3",
+      "kbps": 48,
+      "input_rms_error": 8.811994490669532e-06,
+      "sha256": {
+        "0": "546a0f5cebdc47ca84115111e787c9c2803f46b109f132cb0e07ebba094d863e",
+        "p": "4198f80278ceea2a4e89533a13d3eced479bea8f682f06418bb16c5da6d69882",
+        "n": "fad7c7ceba6be793cd880fb7e76a7f6bf3250ff0611570c134ee26208db9794f",
+        "r": "54ef5c65f068601a414fa92dddb4619fc830b9207b3011c756f91a12a454bb06"
+      },
+      "peak": 0.717681884765625,
+      "spread_db": 3.4573189822140193e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 5,
+      "source": "RedToBlue",
+      "prefix": "mp3/64/5-",
+      "codec": "mp3",
+      "kbps": 64,
+      "input_rms_error": 8.806203341700315e-06,
+      "sha256": {
+        "0": "044e058348d13ed7742ec6e7477bcfb2333800bb3ecab4a834c5feb06f5f3438",
+        "p": "967b002a7a3a69c8fd53fae0e9db8f056a8bf90831e13c63613afeafee765f64",
+        "n": "ab900c0848c3db374d6631caf69728d4e382b8952b733ea41beb14f8cae6701c",
+        "r": "54ef5c65f068601a414fa92dddb4619fc830b9207b3011c756f91a12a454bb06"
+      },
+      "peak": 0.72235107421875,
+      "spread_db": 2.8476157325485474e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 5,
+      "source": "RedToBlue",
+      "prefix": "mp3/128/5-",
+      "codec": "mp3",
+      "kbps": 128,
+      "input_rms_error": 8.807558242469898e-06,
+      "sha256": {
+        "0": "abde95f8ec98d84067b6ebbd17313f599126afff61c6c139447e20f1fc3cbda2",
+        "p": "1b9c2b15320dedd3ef88bb01814308247758b378aaff316ccd42c5f46fb865c1",
+        "n": "8257c98b1793951c359ee404b023f4e7e0d46c07746a59397c13181d64443d30",
+        "r": "54ef5c65f068601a414fa92dddb4619fc830b9207b3011c756f91a12a454bb06"
+      },
+      "peak": 0.71710205078125,
+      "spread_db": 1.7408160637444325e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 5,
+      "source": "RedToBlue",
+      "prefix": "mp3/32/5-",
+      "codec": "mp3",
+      "kbps": 32,
+      "input_rms_error": 8.80678696590056e-06,
+      "sha256": {
+        "0": "aaf93b73c5c3edd09a052986abad2861158e5146add0190a074a48d16cd429e7",
+        "p": "b099b81a09d9531a5caeaf3367bb3b728f2f46df6a1cfa25cff3cc2a494985f1",
+        "n": "33c0cc914a877345278f8a51897e9b75c734a1de5e35659a75f6dce819344738",
+        "r": "54ef5c65f068601a414fa92dddb4619fc830b9207b3011c756f91a12a454bb06"
+      },
+      "peak": 0.73577880859375,
+      "spread_db": 3.242221460197925e-07,
+      "lag_samples": 0
+    },
+    {
+      "clip": 5,
+      "source": "RedToBlue",
+      "prefix": "mp3/96/5-",
+      "codec": "mp3",
+      "kbps": 96,
+      "input_rms_error": 8.808096847448124e-06,
+      "sha256": {
+        "0": "18993958a36f32ff523ddd8d0bcb0310be0489cb1d85d7c63c5cfecceea14f1f",
+        "p": "14ce25ea0879236c7cb547075af768af968952b74741155e07e9e352c483516b",
+        "n": "790c56a36b65ffed40f566519a3a3bbfa70ee240862e8ab1f885a82db590f9e8",
+        "r": "54ef5c65f068601a414fa92dddb4619fc830b9207b3011c756f91a12a454bb06"
+      },
+      "peak": 0.724090576171875,
+      "spread_db": 1.3439871011655669e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 5,
+      "source": "RedToBlue",
+      "prefix": "mp3/192/5-",
+      "codec": "mp3",
+      "kbps": 192,
+      "input_rms_error": 8.811966056394456e-06,
+      "sha256": {
+        "0": "fc17909d30ded283bcb99ad8d3193b0c8fb85382319c5a3249c520df772a37b9",
+        "p": "284a43c5da5635142386ec98773a28dc483a970ef43272cf3da9db107365dd13",
+        "n": "49bb5f46e82e3dd2f3a16c99366dcd9becd24b374ef97a694c5044d49e435ee7",
+        "r": "54ef5c65f068601a414fa92dddb4619fc830b9207b3011c756f91a12a454bb06"
+      },
+      "peak": 0.70220947265625,
+      "spread_db": 1.5497405421172061e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 5,
+      "source": "RedToBlue",
+      "prefix": "mp3/256/5-",
+      "codec": "mp3",
+      "kbps": 256,
+      "input_rms_error": 8.804969901025433e-06,
+      "sha256": {
+        "0": "02b5a699720de0279d0d1ab02830e109c4562c522ca859895a0bfd4609d455a1",
+        "p": "6881182f85f2d7f12d603d9e51045e07d098595a3aa8c6e61a549ca615617a1a",
+        "n": "4bf24ccaaca0955f04d987f833633de5c21261adf2d58eb960a6d7d7d4ba9077",
+        "r": "54ef5c65f068601a414fa92dddb4619fc830b9207b3011c756f91a12a454bb06"
+      },
+      "peak": 0.690460205078125,
+      "spread_db": 2.3708639176334145e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 5,
+      "source": "RedToBlue",
+      "prefix": "mp3/320/5-",
+      "codec": "mp3",
+      "kbps": 320,
+      "input_rms_error": 8.807976247057197e-06,
+      "sha256": {
+        "0": "f2ae2dd741b32c125dd0de2d49a0c860a6f4a5621ca4e7a7ac27af69d9ca50c7",
+        "p": "5b620f9aaa9afaa1a4f19e59a96e7aca449a633ac617cf898974c7c096065ecc",
+        "n": "f4e394f9d737f7c03a3cd62b292428883c4d7641e802e9747abc2c0b501c2067",
+        "r": "54ef5c65f068601a414fa92dddb4619fc830b9207b3011c756f91a12a454bb06"
+      },
+      "peak": 0.69622802734375,
+      "spread_db": 1.462273271357617e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 6,
+      "source": "Mozart",
+      "prefix": "mp3/48/6-",
+      "codec": "mp3",
+      "kbps": 48,
+      "input_rms_error": 8.810897282912232e-06,
+      "sha256": {
+        "0": "37f9ec589d7a86043d4266879f85921894a07e2bf059e79f14dbee0f30267559",
+        "p": "b88f5788026f2b612f665034497bdf8e7323d1a203c4b9a00c36d79891c4335c",
+        "n": "81e416a8197fe472a1b05c185992406759ede8b3888c438167c5b9a83cbbab19",
+        "r": "dd516290c521dab1ae541cd4a627dfaa444c3d92ba5f4ea37f4f8344367aa611"
+      },
+      "peak": 0.727142333984375,
+      "spread_db": 1.3173617396944337e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 6,
+      "source": "Mozart",
+      "prefix": "long/6-",
+      "codec": "mp3",
+      "kbps": 64,
+      "input_rms_error": 8.813434283628805e-06,
+      "sha256": {
+        "0": "ce701b7b9ba8fbac490d9dceefdf9afcede30694ba8adc6dbdfecbfaff51853a",
+        "p": "00554e9635d9a1372f95039f88eb858f0a395833780abd5001f5a3d5babdd86c",
+        "n": "99eaf4b434d4e00c42bbad1019352e3fd6c6e223cc00a7ca84d52054248128b6",
+        "r": "dd516290c521dab1ae541cd4a627dfaa444c3d92ba5f4ea37f4f8344367aa611"
+      },
+      "peak": 0.72509765625,
+      "spread_db": 1.7210461678018873e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 6,
+      "source": "Mozart",
+      "prefix": "mp3/128/6-",
+      "codec": "mp3",
+      "kbps": 128,
+      "input_rms_error": 8.809429854063837e-06,
+      "sha256": {
+        "0": "fddcb01598c74058d947c486d72f5b1c716f55b1f80a13689fd9ddf37992c471",
+        "p": "1dff74c7d3ee67cf400d6272cd519fceb969e99526241a64790978d8f9f84c63",
+        "n": "358c5388845dae322fc77321b67ede0a8c4bf00db73a8431cfdb47c402c00dfe",
+        "r": "dd516290c521dab1ae541cd4a627dfaa444c3d92ba5f4ea37f4f8344367aa611"
+      },
+      "peak": 0.727752685546875,
+      "spread_db": 2.632141853808889e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 6,
+      "source": "Mozart",
+      "prefix": "mp3/32/6-",
+      "codec": "mp3",
+      "kbps": 32,
+      "input_rms_error": 8.80900969570451e-06,
+      "sha256": {
+        "0": "763f60aee743e408ead5b02d8d2a3582617a2cbcb13e481e7ee02dd3be68428a",
+        "p": "0dbcc14647b3328227e6031759817e95654b43ff5f0a2ed7035e07416f67164f",
+        "n": "cdca774e6a5271555f00b1d5f8ef17fff191b60833d23de97a51d0f30850841e",
+        "r": "dd516290c521dab1ae541cd4a627dfaa444c3d92ba5f4ea37f4f8344367aa611"
+      },
+      "peak": 0.72509765625,
+      "spread_db": 5.102120148592348e-07,
+      "lag_samples": 0
+    },
+    {
+      "clip": 6,
+      "source": "Mozart",
+      "prefix": "mp3/96/6-",
+      "codec": "mp3",
+      "kbps": 96,
+      "input_rms_error": 8.809944516555471e-06,
+      "sha256": {
+        "0": "59ff1c84611cb36bb8dafead80eb9024d62e5d150623abafa815dc25c5bc7d55",
+        "p": "1538a69fba6a118945f5c8053cc23a87342813bcb8357cc3ce84b0acfd2fe9bd",
+        "n": "ccced59dd0c3a2535b185fa773af714d335ffcbeaa10866f323d1dc82a6a2d09",
+        "r": "dd516290c521dab1ae541cd4a627dfaa444c3d92ba5f4ea37f4f8344367aa611"
+      },
+      "peak": 0.72509765625,
+      "spread_db": 8.139503293591588e-07,
+      "lag_samples": 0
+    },
+    {
+      "clip": 6,
+      "source": "Mozart",
+      "prefix": "mp3/192/6-",
+      "codec": "mp3",
+      "kbps": 192,
+      "input_rms_error": 8.805435955026849e-06,
+      "sha256": {
+        "0": "0fcf68674b679a08e8d8bd321a6f454dae1bd621808ff4ee16b0bb5fb4696b84",
+        "p": "bbfd9712fa4b9cb141a517c19bbec402cc25b9874d8ea6adea3b1ffa992abc9c",
+        "n": "6a02aee30fc416bc78593ff885914631be97f5143eb32be83dc3d387ffad19a6",
+        "r": "dd516290c521dab1ae541cd4a627dfaa444c3d92ba5f4ea37f4f8344367aa611"
+      },
+      "peak": 0.727081298828125,
+      "spread_db": 3.7977844336012367e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 6,
+      "source": "Mozart",
+      "prefix": "mp3/256/6-",
+      "codec": "mp3",
+      "kbps": 256,
+      "input_rms_error": 8.804168652509277e-06,
+      "sha256": {
+        "0": "4208950f51860311b2a4a4391f70e3608338dc4a35eaca696463d4157bcd567e",
+        "p": "e5cb5424934d8baf6d8ed4a4b7094d79f3ebdef1d90248367c77eb326e5e3298",
+        "n": "805bd2030405cdc58691198ef52234bb4d03f93e339ad6e145a202f56fee0190",
+        "r": "dd516290c521dab1ae541cd4a627dfaa444c3d92ba5f4ea37f4f8344367aa611"
+      },
+      "peak": 0.72509765625,
+      "spread_db": 1.5565610276269126e-06,
+      "lag_samples": 0
+    },
+    {
+      "clip": 6,
+      "source": "Mozart",
+      "prefix": "mp3/320/6-",
+      "codec": "mp3",
+      "kbps": 320,
+      "input_rms_error": 8.813687200069925e-06,
+      "sha256": {
+        "0": "a3cbb60fdaf2722682e43eda6a88aeeb29a336801a09c0522c95f11d6c1d437a",
+        "p": "1c4dfa59394e509ce2faec6529e8deb8f4c4e00e0a080422e49059df13cb37f1",
+        "n": "22a996368ee90a6ce07fae3c0d959562bf2b135d36acd174bf7b70428ac44619",
+        "r": "dd516290c521dab1ae541cd4a627dfaa444c3d92ba5f4ea37f4f8344367aa611"
+      },
+      "peak": 0.725982666015625,
+      "spread_db": 7.244762834091034e-07,
+      "lag_samples": 0
+    }
+  ]
+}

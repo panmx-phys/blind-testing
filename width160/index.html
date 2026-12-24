@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Width 160 · Listening room</title>
+<style>
+:root{color-scheme:light;--paper:#f6f4eb;--ink:#202d2a;--sub:#566761;--line:#ced4c9;--teal:#154d43;--mint:#c0f9b8;--pale:#c8e2d8;--accent:#247458}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+main{width:min(92%,878px);margin:auto;padding:clamp(16px,4vh,46px) 0 24px}
+header,footer,.brand,.pill,.transport,.inline,.volume,.loop,.key,.versions,.presets{display:flex;align-items:center}
+header,footer,.transport,.loop,.key{justify-content:space-between}
+header,footer,.loop,.key,.presets{flex-wrap:wrap}
+header{gap:10px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.brand{gap:10px;font-size:19px;letter-spacing:-.55px;font-weight:650}
+svg{display:block;flex-shrink:0}
+.pill{gap:7px;color:var(--teal);font-size:13px;font-weight:600;border:1px solid #c2d0c2;border-radius:100px;padding:6px 12px}
+.intro{margin:clamp(17px,3vh,28px) 0 18px}
+.overline{display:flex;align-items:center;gap:12px;color:#226d57;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.overline:before{content:"";height:2px;width:24px;background:currentColor}
+h1,p{margin:0}
+h1{font-size:clamp(30px,4.9vw,44px);line-height:1.09;letter-spacing:-.044em;font-weight:550;margin:6px 0 9px;text-wrap:balance;overflow-wrap:anywhere}
+p,footer{color:var(--sub)}
+small,footer,.tip{font-size:13px}
+button,input{font:inherit;color:inherit}
+button{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 16px;font-weight:600;line-height:1.25;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,#wave:focus-visible{outline:3px solid #e9ab46;outline-offset:3px}
+#panel{background:var(--teal);color:#fafff8;padding:clamp(16px,3vw,26px);border-radius:22px;box-shadow:0 14px 28px -18px #1b493d66}
+#panel button{background:transparent;border-color:#59847a}
+#panel button:hover{border-color:var(--mint)}
+#panel button[aria-pressed=true]{color:var(--teal);background:var(--mint);border-color:var(--mint)}
+.versions{gap:10px}
+.version{width:100%;min-width:0;display:flex;justify-content:center;align-items:center;gap:9px;position:relative;min-height:55px;letter-spacing:-.25px}
+.letter{font-size:22px;line-height:1.15;font-weight:650}
+.version[aria-pressed=true] .letter:before{content:"";width:7px;height:7px;border-radius:100%;background:var(--teal);display:inline-block;position:absolute;margin:10px 0 0 -15px}
+.who{font-size:14px;font-weight:550;line-height:1.15}
+.time,input[type=number],.digits{font-family:Consolas,"SFMono-Regular",monospace;font-variant-numeric:tabular-nums}
+#wave{position:relative;height:clamp(75px,12.5vh,122px);cursor:crosshair;touch-action:none;user-select:none;isolation:isolate;margin:20px 3px 17px;--start:0%;--end:100%;--position:0%}
+#wave svg,.region,.handle,.playhead{position:absolute;top:0;height:100%;pointer-events:none}
+#wave svg{left:0;width:100%;color:#59847a}
+#wave .inside{color:var(--mint);clip-path:inset(0 calc(100% - var(--end)) 0 var(--start))}
+.region{left:var(--start);right:calc(100% - var(--end));background:#c0f9b80b;border-inline:1px solid #94c1a8}
+.handle{left:var(--start);width:20px;margin-left:-10px;pointer-events:auto;cursor:ew-resize;z-index:2}
+.handle.last{left:var(--end)}
+.handle:before{content:"";display:block;margin:auto;height:100%;width:2px;background:#99c9b0}
+.handle:after{content:"";position:absolute;left:4px;width:12px;height:18px;border-radius:4px;top:-3px;background:linear-gradient(90deg,#d4efda 45%,#3c7569 45% 55%,#d4efda 55%)}
+.handle.last:after{top:auto;bottom:-3px}
+.playhead{left:var(--position);width:2px;z-index:3;background:#ffde9f}
+.playhead:after{content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:#ffde9f;left:-3px}
+.transport,.inline,.volume,.loop{gap:11px}
+.transport{flex-wrap:wrap}
+.inline{flex-wrap:nowrap}
+#panel #play{display:flex;align-items:center;justify-content:center;gap:9px;color:#143a32;background:var(--mint);border:1px solid var(--mint);width:108px;height:45px;border-radius:100px}
+#panel #play:hover{background:#d5ffd0}
+#panel #rewind{padding:10px;border-radius:50%}
+.time{font-size:14px;white-space:nowrap}
+.time span:not(#current),.volume,.tip,.loop label{color:var(--pale)}
+.volume,.loop{font-size:14px}
+.volume input{accent-color:var(--mint);cursor:pointer;width:clamp(80px,14vw,130px);margin:0}
+.volume output{width:4ch;font:14px Consolas,monospace;text-align:right}
+.loop{border-top:1px solid #45756b;margin-top:19px;padding-top:16px}
+.presets{gap:7px;font-variant-numeric:tabular-nums}
+.presets button{font-size:14px;padding:9px 11px;min-height:38px;border-radius:9px}
+.shortcut{display:inline-block;min-width:18px;margin-right:7px;color:var(--pale);background:#ffffff15;border-radius:4px;font:13px/19px Consolas,monospace}
+[aria-pressed=true] .shortcut{color:var(--teal);background:#154d431a}
+.loop .inline{gap:8px}
+.loop label{display:flex;align-items:center;gap:5px}
+.loop input{background:#103f37;border:1px solid #59847a;color:#fafff8;border-radius:8px;width:94px;min-height:38px;font-size:14px;padding:6px 4px;text-align:center}
+.tip{margin:11px 0 0}
+.key{gap:10px;margin:18px 0;font-size:14px}
+.key p{flex:1;min-width:185px}
+#reveal{border-color:#94ad9f;color:var(--teal);background:transparent}
+#reveal:hover{background:#e8f3e6;border-color:var(--teal)}
+#problem:not(:empty){font-weight:550;color:#8d390e;margin:14px 0}
+footer{border-top:1px solid var(--line);gap:8px;padding-top:15px}
+kbd{background:#e9eae1;padding:2px 5px;border-radius:4px;font:12px Consolas,monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:730px){
+  .loop{gap:12px}.loop .inline{width:100%;justify-content:flex-start}
+  .loop input{width:84px}.version{flex-direction:column;gap:5px;padding:10px 5px}
+  .who{font-size:13px}.versions{align-items:stretch;gap:7px}.key{margin:19px 0}
+}
+@media(max-width:570px){
+  .brand{font-size:17px;gap:6px}.brand svg{width:26px}.pill{font-size:12px;padding:5px 8px}
+  .intro p{font-size:14px}.version{min-height:46px}.transport .inline{width:100%;gap:8px}
+  #panel #play{width:94px;flex-shrink:0;height:42px;font-size:15px}
+  #panel #rewind{padding:8px}.time{margin-left:auto;font-size:13px}
+  .volume{width:100%}.volume input{flex:1}.loop{margin-top:13px;padding-top:13px}
+  .presets{gap:6px}.presets button{font-size:13px;padding:8px}
+  #reveal{width:100%}.time .slash{margin:0 -3px}.loop label{font-size:13px}
+}
+@media(max-width:385px){.time .slash,#duration{display:none}.loop input{width:77px;font-size:13px}.pill svg{display:none}}
+#vote{display:flex;gap:8px}#vote button{flex:1}
+#vote [aria-pressed=true],#save:enabled{background:var(--teal);color:white}
+button:disabled{opacity:.45}
+details{margin:16px 0;color:var(--teal)}summary{cursor:pointer;font-weight:600}
+h2{font-size:18px}.key{gap:6px}.key button{padding:10px}
+@media(max-width:540px){.presets{flex-wrap:wrap}.version{font-size:13px}.presets button{padding:6px}}
+#differences{margin-top:10px}
+#differences button{flex:1;padding:10px 2px}
+#meter{min-height:1.4em;font-variant-numeric:tabular-nums}
+#instructions{margin-bottom:16px}
+footer a{color:var(--teal)}
+.rooms{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:14px 0 0}
+.rooms a,.rooms button{font-size:14px;text-decoration:none;border:1px solid var(--line);padding:7px 13px;border-radius:99px;font-weight:600;color:var(--teal);background:transparent;line-height:1.4}
+.rooms button:hover{border-color:var(--accent)}
+dialog{width:min(94%,878px);max-height:88vh;background:var(--paper);border:1px solid var(--line);border-radius:20px;color:var(--ink);padding:22px}
+dialog::backdrop{background:#102c27a8}
+dialog form{text-align:right}
+.rooms a[aria-current=page]{background:var(--teal);border-color:var(--teal);color:white}
+.rooms a:hover{border-color:var(--accent)}
+.rooms a:focus-visible{outline:3px solid #e9ab46;outline-offset:3px}
+#guess{display:flex;gap:8px}#guess button{flex:1}
+#guess [aria-pressed=true],#downloadABX{background:var(--teal);color:#fff}
+.report{margin:21px 0}.report h2{font-size:24px}.report h3{font-size:17px;margin:18px 0 3px}
+.result-scroll{overflow:auto}.report table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0}
+.report th,.report td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.report td{white-space:nowrap}
+@media(max-width:530px){.rooms a{font-size:13px;padding:6px 9px}.abx .versions{display:grid;grid-template-columns:1fr 1fr}}
+#quality{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:0 0 15px;color:var(--teal)}
+#quality label{font-size:14px;font-weight:650}
+select{color:var(--teal);background:white;border:1px solid #91aba2;border-radius:10px;padding:9px 12px;font:600 15px "Segoe UI",system-ui;cursor:pointer}
+select:focus-visible{outline:3px solid #e9ab46;outline-offset:3px}
+#quality label{display:flex;align-items:center;gap:8px}
+#rateNote{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+#player[inert]{opacity:.52}
+@media(max-width:540px){#quality{gap:7px 12px}#rateNote{width:100%;font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="34" height="31" viewBox="0 0 34 31" aria-hidden="true"><path d="M3 12v7M10 5v21M17 2v27M24 9v13M31 13v5" stroke="#247458" stroke-width="4" stroke-linecap="round"/></svg>Listening room</div>
+<div class="pill"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path id="lock" d="M5.8 9V6a4.2 4.2 0 1 1 8.4 0v3"/><rect x="3" y="8" width="14" height="10" rx="2.5"/></svg><span id="privacy">Labels hidden</span></div>
+</header>
+<nav class="rooms" aria-label="Listening tests">
+<a href="index.html" id="preferenceLink" aria-current="page">A/B preference</a>
+<a href="index.html?mode=abx" id="abxLink">ABX identification</a>
+<button id="openResults">Open saved results</button>
+<input type="file" id="answerFile" accept=".json,application/json" hidden>
+<a href="../index.html">All tests</a>
+</nav>
+<section class="intro">
+<div class="overline"><span id="mode">Blind testing</span> <span id="count"></span></div>
+<h1 id="title">Width 160</h1>
+<p id="introText">Compare A and B. Switch to R to hear the reference at the same point.</p>
+</section>
+<div id="quality" hidden>
+<label>Compare with
+<select id="against" autocomplete="off">
+<option value="input">Compressed input</option>
+<option value="p01">Performance 01</option>
+</select></label>
+<label>Input bitrate
+<select id="bitrate" aria-describedby="rateNote" autocomplete="off">
+<option value="mixed">Per clip</option>
+</select></label>
+<span id="rateNote" role="status"></span>
+</div>
+<noscript>Enable JavaScript to use this comparison.</noscript>
+<div id="problem" role="status">Preparing audio…</div>
+<section id="player" hidden>
+<div id="panel">
+<div class="versions" role="group" aria-label="Choose a version to hear">
+<button class="version" id="A" aria-keyshortcuts="A" aria-pressed="true"><span class="letter">A</span><span class="who" id="nameA" hidden></span></button>
+<button class="version" id="B" aria-keyshortcuts="B" aria-pressed="false"><span class="letter">B</span><span class="who" id="nameB" hidden></span></button>
+<button class="version" hidden id="X" aria-keyshortcuts="X" aria-pressed="false"><span class="letter">X</span></button>
+<button class="version" id="R" aria-keyshortcuts="R" aria-pressed="false"><span class="letter">R</span><span>Reference</span></button>
+</div>
+<div id="differences" hidden>
+<div class="versions" role="group" aria-label="Isolate a difference">
+<button id="AB" aria-pressed="false">A − B</button>
+<button id="AR" aria-pressed="false">A − R</button>
+<button id="BR" aria-pressed="false">B − R</button>
+</div>
+<p class="tip" id="meter" aria-live="polite"></p>
+</div>
+<div id="wave" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-describedby="help">
+<div class="region"></div>
+<svg viewBox="0 0 960 100" preserveAspectRatio="none" aria-hidden="true"><path id="allBars" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+<svg class="inside" viewBox="0 0 960 100" preserveAspectRatio="none" aria-hidden="true"><path id="loopBars" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+<span class="handle" id="startPin" aria-hidden="true"></span><span class="handle last" id="endPin" aria-hidden="true"></span>
+<div class="playhead"></div>
+</div>
+<div class="transport">
+<div class="inline">
+<button id="play" aria-keyshortcuts="Space"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path id="symbol" d="M3 1.5L14 8 3 14.5Z" fill="currentColor"/></svg><span id="action">Play</span></button>
+<button id="rewind" title="Back to loop start" aria-label="Back to loop start"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v14"/><path d="M16 4 7 10l9 6Z" stroke-linejoin="round"/></svg></button>
+<div class="time"><span id="current">0:00.00</span> <span class="slash">/</span> <span id="duration"></span></div>
+</div>
+<label class="volume">
+<svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 8h4l5-4v14l-5-4H2zM15 8q3 3 0 6M18 5q6 6 0 12"/></svg>
+<span class="sr">Volume</span><input id="volume" type="range" min="0" max="100" value="45"><output id="level" for="volume">45%</output>
+</label>
+</div>
+<div class="loop">
+<div class="presets" id="presets" role="group" aria-label="Loop presets"></div>
+<div class="inline">
+<label>From <input type="number" id="start" min="0" step="0.01" aria-label="Loop start in seconds" autocomplete="off"></label>
+<label>to <input type="number" id="end" min="0" step="0.01" aria-label="Loop end in seconds" autocomplete="off"></label><span>s</span>
+</div>
+</div>
+<p class="tip" id="help">Drag across the waveform to loop a passage. Click to seek.</p>
+</div>
+<p><kbd>Space</kbd> Play or pause &nbsp; <kbd>A</kbd> <kbd>B</kbd> <kbd id="shortcutX" hidden>X</kbd> <kbd>R</kbd> Switch</p>
+<section id="abxQuestion" hidden>
+<h2>Which one matches X?</h2>
+<div id="guess" role="group" aria-label="X matches"><button data-answer="A">X is A</button><button data-answer="B">X is B</button></div>
+</section>
+<section id="voting"><h2>Which do you prefer?<span id="optional" hidden> (optional)</span></h2>
+<div id="vote"><button>A</button><button>No preference</button><button>B</button></div></section>
+<details id="labels"><summary>Show labels</summary><span id="key"></span></details>
+<div class="key"><button id="prev">Back</button><button id="save">Save answers</button><button id="next">Next</button></div>
+<p id="instructions"></p>
+<footer><a href="CREDITS.md" target="_blank" rel="noopener">Recording credits</a><span>Width 160 · Step 12,000 · Stereo 48 kHz</span></footer>
+</section>
+<section id="abxResults" hidden>
+<div id="report" class="report" tabindex="-1"></div>
+<div class="key"><button id="downloadABX">Save answers</button><a id="newTest" href="index.html?mode=abx">New test</a></div>
+</section>
+</main>
+<dialog id="viewer" aria-label="Saved results">
+<div id="saved" class="report"></div>
+<form method="dialog"><button autofocus>Close</button></form>
+</dialog>
+<script src="performance-results.js"></script>
+<script src="player.js"></script>
+</body></html>

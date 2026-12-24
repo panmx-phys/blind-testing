@@ -12,6 +12,7 @@ main{width:min(100%,650px);text-align:center}
 .wave{display:block;width:clamp(104px,25vw,150px);margin:auto;color:#91f7cd}
 h1{font-size:clamp(42px,8.5vw,76px);line-height:1.1;font-weight:550;letter-spacing:-.055em;margin:24px 0 42px}
 nav{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.new{grid-column:1/-1;border-color:#91f7cd;color:#91f7cd}
 a{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:18px;padding:26px 24px;text-decoration:none;background:#1a2324;color:#f7f7ed;border:1px solid #415151;font-size:clamp(19px,3.3vw,24px);font-weight:550;letter-spacing:-.035em;touch-action:manipulation}
 a svg{width:24px;flex:none;color:#91f7cd}
 a:hover,a:focus-visible{color:#101617;background:#91f7cd;border-color:#91f7cd}
@@ -27,7 +28,8 @@ a:focus-visible{outline:3px solid #ffb07b;outline-offset:5px}
 </svg>
 <h1>Blind testing</h1>
 <nav aria-label="Choose a test">
-<a href="./wide1/">Wide1<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<a class="new" href="./width160/index.html">Width 160 · New checkpoint<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<a href="./wide1/index.html">Wide1<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <a href="https://panmx-phys.github.io/blind-testing-performance-01/">Performance 01<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 </nav>
 </main>
